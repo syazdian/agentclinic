@@ -5,6 +5,7 @@ import { Footer } from './Footer.js'
 
 type LayoutProps = PropsWithChildren<{
   title?: string
+  currentPath?: string
 }>
 
 export const Layout: FC<LayoutProps> = (props) => {
@@ -19,7 +20,7 @@ export const Layout: FC<LayoutProps> = (props) => {
         <link rel="stylesheet" href="/public/css/styles.css" />
       </head>
       <body>
-        <Header />
+        <Header currentPath={props.currentPath} />
         <Main>{props.children}</Main>
         <Footer />
       </body>

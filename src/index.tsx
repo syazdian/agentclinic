@@ -8,7 +8,7 @@ export const app = new Hono()
 app.use('/public/*', serveStatic({ root: './' }))
 
 app.get('/', (c) => {
-  return c.html(<Home />)
+  return c.html(<Home currentPath={c.req.path} />)
 })
 
 const port = Number(process.env.PORT) || 3000

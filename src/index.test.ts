@@ -15,10 +15,12 @@ describe('Base Layout & Home Page', () => {
     expect(html).toContain('AgentClinic is open for business')
   })
 
-  it('should serve public static assets correctly', async () => {
+  it('should serve public static assets correctly with responsive media queries', async () => {
     const res = await app.request('/public/css/styles.css')
     expect(res.status).toBe(200)
     const css = await res.text()
     expect(css).toContain('--bg-color')
+    expect(css).toContain('@media (max-width: 768px)')
+    expect(css).toContain('@media (max-width: 480px)')
   })
 })

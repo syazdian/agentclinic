@@ -1,9 +1,13 @@
 import type { FC } from 'hono/jsx'
 import { Layout } from '../components/Layout.js'
 
-export const Home: FC = () => {
+type HomeProps = {
+  currentPath?: string
+}
+
+export const Home: FC<HomeProps> = ({ currentPath = '/' }) => {
   return (
-    <Layout title="Home">
+    <Layout title="Home" currentPath={currentPath}>
       <section class="card">
         <div class="badge">
           <span class="badge-dot"></span>

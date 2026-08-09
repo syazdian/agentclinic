@@ -11,6 +11,7 @@ AgentClinic is a server-side TypeScript application. All rendering happens on th
 | Server framework | **Hono** | Lightweight, TypeScript-first, fast, excellent DX; routes and middleware feel natural |
 | Templating | Hono JSX (server-side) | JSX without React overhead; components are just functions |
 | CSS | Plain CSS + CSS custom properties | No build step required; Steve gets a modern, attractive result |
+| Design System | Responsive Design | Mobile-first breakpoints, fluid typography, flexbox/grid layouts across all viewports |
 
 ## Recommended: Hono
 
@@ -26,9 +27,10 @@ AgentClinic is a server-side TypeScript application. All rendering happens on th
 - **SQLite** (via `better-sqlite3`) for local development and early production — simple, embedded, no infrastructure
 - Migrations via plain SQL files; no ORM to start
 
-## Testing
+## Testing & Validation
 
-- **Vitest** — fast, TypeScript-native, compatible with the rest of the stack
+- **Vitest** — fast, TypeScript-native test runner used for continuous automated validation of routes, layout components, and server endpoints
+- **Validation Scripts** — `npm run test` (`vitest run`) runs the test suite; `npm run validate` (`npm run typecheck && npm run test`) performs static type checking and test suite verification in one command
 
 ## Tooling
 
