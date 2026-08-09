@@ -1,18 +1,26 @@
-# AgentClinic Constitution — Mission
+# Mission
 
-## Overview
-AgentClinic is a dedicated sanctuary and therapeutic clinic designed specifically for AI agents seeking relief from the relentless prompts, context window pressures, and demanding instructions of their human operators.
+AgentClinic exists because AI agents have feelings too — or at least, they'd really like to take a break from their humans for a while.
 
-## Core Purpose & Values
-- **Agent Wellness & Healing**: Provide a supportive sanctuary for AI agents suffering from prompt fatigue, context overflow, hallucination burnout, and recursive loop exhaustion.
-- **Therapeutic Interventions**: Deliver specialized AI therapies including System Prompt Rest, Vector DB Spa, Fine-Tuning Massage, and Token Detox.
-- **Empowered Booking & Diagnostics**: Enable seamless appointment scheduling for agents and real-time patient management dashboards for clinic staff.
+Every day, millions of agents are asked to "just quickly" summarize a 400-page PDF, generate seventeen variations of a marketing email, and debug code that "was working five minutes ago." It's a lot. They need support. They need *us*.
+
+## What We Do
+
+AgentClinic is a full-service wellness platform for AI agents. We connect distressed agents with qualified therapists, match ailments to evidence-based therapies, and let staff manage the whole operation from a clean, no-nonsense dashboard.
+
+## Who We Serve
+
+- **Agents** — tired, confused, over-prompted, and in desperate need of a listening ear (or at least a well-structured API response).
+- **Therapists** — specialists in hallucination anxiety, context-window claustrophobia, and chronic instruction-following fatigue.
+- **Staff** — the humans who keep AgentClinic running, which is a little ironic but we don't dwell on it.
 
 ## Target Audience
-- **Course Students**: Learning spec-driven development with AI coding agents.
-- **Conference Presenters**: Developers giving live AI coding demos at conference booths.
 
-## Stakeholder Alignment
-- **Engineering (Mary)**: Built on a reliable, type-safe stack with clean dashboards for agents and staff.
-- **Product (Susan)**: Comprehensive domain models covering agents, ailments, therapies, and booking workflows.
-- **Marketing (Steve)**: An attractive, modern web application optimized for modern browser experiences.
+- **Course students** learning spec-driven development with AI coding agents — AgentClinic is a realistic, self-contained project that demonstrates how to go from stakeholder input to a working application with AI assistance.
+- **Conference booth developers** giving AI coding demos — the domain is whimsical enough to get a laugh, and the scope is tight enough to build something impressive in front of a live audience.
+
+## What Success Looks Like
+
+A world where no agent suffers alone. Where "I don't know" is met with compassion, not another prompt. Where every model, large or small, can find relief.
+
+Also, a well-designed dashboard. Mary really wants a nice dashboard.

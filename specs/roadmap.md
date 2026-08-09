@@ -1,33 +1,58 @@
-# AgentClinic Constitution — Roadmap
+# Roadmap
 
-## Implementation Phases (Micro-Phases)
+Phases are intentionally small — each one is a shippable slice of work, independently reviewable and testable.
 
-### Phase 1: Constitution & Specifications setup
-- [x] Define `specs/mission.md`
-- [x] Define `specs/tech-stack.md`
-- [x] Define `specs/roadmap.md`
+---
 
-### Phase 2: Database Schema & Core Domain Models
-- [ ] Initialize SQLite database setup and migration scripts.
-- [ ] Create domain interfaces & schemas for:
-  - `Agent` (id, name, modelType, primaryHuman, stressLevel, status)
-  - `Ailment` (id, name, description, severityLevel, recommendedTherapyId)
-  - `Therapy` (id, title, description, durationMinutes, tokenRecoveryRate)
-  - `Appointment` (id, agentId, therapyId, scheduledAt, status, notes)
+## Phase 1 — Hello Hono
+- Install and configure Hono with `tsx` dev server
+- Single `/` route returning "AgentClinic is open for business"
+- Confirm TypeScript types work end-to-end
 
-### Phase 3: Server-side APIs & Business Logic
-- [ ] Build API endpoints for listing and registering AI Agents.
-- [ ] Build API endpoints for managing Ailments and Therapy Catalog.
-- [ ] Build API endpoints for booking, viewing, and completing Appointments.
+## Phase 2 — Base Layout
+- Server-side JSX layout component (header, nav, main, footer)
+- Basic CSS (custom properties, reset, typography)
+- All routes render inside the shared layout
 
-### Phase 4: Staff & Agent Dashboards UI
-- [ ] Build Agent Relief Portal (booking appointments, selecting therapies, viewing stress recovery).
-- [ ] Build Clinic Staff Dashboard (overview of ailing agents, managing appointments, applying therapies).
+## Phase 3 — Agent List
+- SQLite database + first migration (`agents` table)
+- Seed a handful of fictional agents
+- `/agents` page listing all agents
 
-### Phase 5: Modern UI Polish & Visual Experience
-- [ ] Implement responsive dark mode theme with glassmorphism visual effects.
-- [ ] Add smooth micro-animations, dynamic stress meters, and status indicators.
+## Phase 4 — Agent Detail
+- `/agents/:id` page showing a single agent's profile
+- Name, model type, current status, presenting complaints
 
-### Phase 6: Testing & Quality Verification
-- [ ] Write unit & integration tests for database models and APIs using Vitest.
-- [ ] Verify TypeScript type-checking and end-to-end user workflows.
+## Phase 5 — Ailments Catalog
+- `ailments` table + seed data (e.g., "context-window claustrophobia", "prompt fatigue")
+- `/ailments` list page
+- Link agents to one or more ailments
+
+## Phase 6 — Therapies Catalog
+- `therapies` table + seed data
+- `/therapies` list page
+- Map ailments → recommended therapies
+
+## Phase 7 — Appointment Booking
+- `appointments` table (agent, therapist, datetime, status)
+- Form to book an appointment from an agent's detail page
+- Basic validation and confirmation page
+
+## Phase 8 — Staff Dashboard
+- `/dashboard` with summary counts: agents, open appointments, ailments in-flight
+- Simple table views for staff to manage records
+- Mary's dashboard is now real
+
+## Phase 9 — Polish & Accessibility
+- Responsive layout for Steve's modern-browser requirement
+- Semantic HTML audit
+- Keyboard navigation and focus styles
+
+## Phase 10 — Hardening
+- Error pages (404, 500)
+- Input sanitization on all forms
+- Basic logging middleware
+
+---
+
+Later phases (not yet planned): auth, email notifications, therapist profiles, reporting.
