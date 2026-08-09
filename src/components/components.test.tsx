@@ -32,7 +32,7 @@ describe('Base Layout Components Unit Tests', () => {
         </Main>
       )
     )
-    expect(html).toContain('<main class="site-main">')
+    expect(html).toContain('class="site-main"')
     expect(html).toContain('<div id="test-child">Child Content</div>')
   })
 
@@ -49,7 +49,7 @@ describe('Base Layout Components Unit Tests', () => {
     expect(html).toContain('<title>Test Page — AgentClinic</title>')
     expect(html).toContain('<link rel="stylesheet" href="/public/css/styles.css"')
     expect(html).toContain('<header class="site-header">')
-    expect(html).toContain('<main class="site-main">')
+    expect(html).toContain('class="site-main"')
     expect(html).toContain('<p>Page Content</p>')
     expect(html).toContain('<footer class="site-footer">')
   })

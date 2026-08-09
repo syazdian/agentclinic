@@ -1,6 +1,8 @@
 import type { FC } from 'hono/jsx'
 
-export const Footer: FC = () => {
+export type FooterProps = {}
+
+export const Footer: FC<FooterProps> = () => {
   return (
     <footer class="site-footer">
       <div class="footer-container">
