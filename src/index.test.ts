@@ -1,12 +1,24 @@
 import { describe, it, expect } from 'vitest'
 import { app } from './index.js'
 
-describe('GET /', () => {
-  it('should return 200 OK with HTML content containing tagline', async () => {
+describe('Base Layout & Home Page', () => {
+  it('should render GET / with Layout component containing header, main, footer, and CSS link', async () => {
     const res = await app.request('/')
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toContain('text/html')
-    const body = await res.text()
-    expect(body).toContain('AgentClinic is open for business')
+    
+    const html = await res.text()
+    expect(html).toContain('<header class="site-header">')
+    expect(html).toContain('<main class="site-main">')
+    expect(html).toContain('<footer class="site-footer">')
+    expect(html).toContain('<link rel="stylesheet" href="/public/css/styles.css"')
+    expect(html).toContain('AgentClinic is open for business')
+  })
+
+  it('should serve public static assets correctly', async () => {
+    const res = await app.request('/public/css/styles.css')
+    expect(res.status).toBe(200)
+    const css = await res.text()
+    expect(css).toContain('--bg-color')
   })
 })

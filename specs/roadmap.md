@@ -4,15 +4,15 @@ Phases are intentionally small — each one is a shippable slice of work, indepe
 
 ---
 
-## Phase 1 — Hello Hono
-- Install and configure Hono with `tsx` dev server
-- Single `/` route returning "AgentClinic is open for business"
-- Confirm TypeScript types work end-to-end
+## Phase 1 — Hello Hono (Completed)
+- [x] Install and configure Hono with `tsx` dev server
+- [x] Single `/` route returning "AgentClinic is open for business"
+- [x] Confirm TypeScript types work end-to-end
 
-## Phase 2 — Base Layout
-- Server-side JSX layout component (header, nav, main, footer)
-- Basic CSS (custom properties, reset, typography)
-- All routes render inside the shared layout
+## Phase 2 — Base Layout (Completed)
+- [x] Server-side JSX layout component (header, nav, main, footer)
+- [x] Basic CSS (custom properties, reset, typography)
+- [x] All routes render inside the shared layout
 
 ## Phase 3 — Agent List
 - SQLite database + first migration (`agents` table)
