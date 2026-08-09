@@ -1,4 +1,5 @@
 import type { FC } from 'hono/jsx'
+import { html } from 'hono/html'
 import { Layout } from '../components/Layout.js'
 import type { Agent, Ailment, Therapy } from '../db/index.js'
 
@@ -126,24 +127,246 @@ export const AgentDetail: FC<AgentDetailProps> = ({ agent, bookingSuccess = fals
               <label for="appointment_date" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.35rem;">
                 Date & Time
               </label>
-              <select
+              <input
+                type="hidden"
                 id="appointment_date"
                 name="appointment_date"
+                value="2026-08-15 14:00"
                 required
-                style="width: 100%; background: #000000; border: 1px solid var(--card-border); color: var(--text-main); padding: 0.6rem 0.75rem; border-radius: 0.4rem; font-size: 0.9rem;"
-              >
-                <option value="" disabled selected>Select Date & Time...</option>
-                <option value="2026-08-10 09:00">Aug 10, 2026 — 09:00 AM</option>
-                <option value="2026-08-10 14:00">Aug 10, 2026 — 02:00 PM</option>
-                <option value="2026-08-12 10:30">Aug 12, 2026 — 10:30 AM</option>
-                <option value="2026-08-12 15:00">Aug 12, 2026 — 03:00 PM</option>
-                <option value="2026-08-15 11:00">Aug 15, 2026 — 11:00 AM</option>
-                <option value="2026-08-15 14:00">Aug 15, 2026 — 02:00 PM</option>
-                <option value="2026-08-18 09:30">Aug 18, 2026 — 09:30 AM</option>
-                <option value="2026-08-18 16:00">Aug 18, 2026 — 04:00 PM</option>
-                <option value="2026-08-20 10:00">Aug 20, 2026 — 10:00 AM</option>
-                <option value="2026-08-20 13:30">Aug 20, 2026 — 01:30 PM</option>
-              </select>
+              />
+
+              <div class="calendar-picker-wrapper" style="position: relative;">
+                <button
+                  type="button"
+                  id="calendar-toggle-btn"
+                  style="width: 100%; display: flex; align-items: center; justify-content: space-between; background: #000000; border: 1px solid var(--card-border); color: var(--text-main); padding: 0.65rem 0.75rem; border-radius: 0.4rem; font-size: 0.9rem; cursor: pointer; text-align: left;"
+                >
+                  <span style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 1rem;">📅</span>
+                    <span id="calendar-display-text" style="font-weight: 600;">Aug 15, 2026 — 02:00 PM</span>
+                  </span>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">▼</span>
+                </button>
+
+                {/* Calendar Box Widget */}
+                <div
+                  id="calendar-box"
+                  class="calendar-box"
+                  style="background: #111114; border: 1px solid var(--card-border); border-radius: 0.6rem; padding: 1rem; margin-top: 0.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.5);"
+                >
+                  {/* Calendar Header */}
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+                    <button
+                      type="button"
+                      id="cal-prev-month"
+                      aria-label="Previous Month"
+                      style="background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); color: var(--text-main); padding: 0.25rem 0.6rem; border-radius: 0.3rem; cursor: pointer; font-size: 0.85rem;"
+                    >
+                      &larr;
+                    </button>
+                    <span id="cal-month-year" style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">
+                      August 2026
+                    </span>
+                    <button
+                      type="button"
+                      id="cal-next-month"
+                      aria-label="Next Month"
+                      style="background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); color: var(--text-main); padding: 0.25rem 0.6rem; border-radius: 0.3rem; cursor: pointer; font-size: 0.85rem;"
+                    >
+                      &rarr;
+                    </button>
+                  </div>
+
+                  {/* Weekdays Header */}
+                  <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem;">
+                    <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                  </div>
+
+                  {/* Calendar Days Grid */}
+                  <div id="cal-days-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem; text-align: center;">
+                    {/* Pre-rendered initial grid for August 2026 */}
+                    <div></div><div></div><div></div><div></div><div></div><div></div>
+                    {[...Array(31)].map((_, i) => {
+                      const day = i + 1
+                      const isSelected = day === 15
+                      return (
+                        <button
+                          key={day}
+                          type="button"
+                          style={`background: ${isSelected ? 'var(--primary)' : 'rgba(255,255,255,0.04)'}; color: ${isSelected ? '#000000' : 'var(--text-main)'}; font-weight: ${isSelected ? '700' : '500'}; border: 1px solid var(--card-border); border-radius: 0.3rem; padding: 0.4rem 0; font-size: 0.85rem; cursor: pointer;`}
+                        >
+                          {day}
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  {/* Time Slots Section */}
+                  <div style="margin-top: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.75rem;">
+                    <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 0.5rem;">
+                      Select Time Slot
+                    </span>
+                    <div id="cal-time-slots" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem;">
+                      {[
+                        { value: '09:00', label: '09:00 AM' },
+                        { value: '10:30', label: '10:30 AM' },
+                        { value: '14:00', label: '02:00 PM', selected: true },
+                        { value: '15:30', label: '03:30 PM' },
+                        { value: '16:30', label: '04:30 PM' },
+                      ].map((slot) => (
+                        <button
+                          key={slot.value}
+                          type="button"
+                          style={`background: ${slot.selected ? 'var(--primary)' : 'rgba(0,0,0,0.4)'}; color: ${slot.selected ? '#000000' : 'var(--text-main)'}; font-weight: ${slot.selected ? '700' : '500'}; border: 1px solid var(--card-border); border-radius: 0.3rem; padding: 0.35rem 0.2rem; font-size: 0.75rem; cursor: pointer;`}
+                        >
+                          {slot.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {html`
+                <script>
+                  (function() {
+                    var currentYear = 2026;
+                    var currentMonth = 7; // August (0-indexed)
+                    var selectedDay = 15;
+                    var selectedTime = "14:00";
+                    var selectedTimeLabel = "02:00 PM";
+
+                    var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                    var timeSlots = [
+                      { value: "09:00", label: "09:00 AM" },
+                      { value: "10:30", label: "10:30 AM" },
+                      { value: "14:00", label: "02:00 PM" },
+                      { value: "15:30", label: "03:30 PM" },
+                      { value: "16:30", label: "04:30 PM" }
+                    ];
+
+                    var hiddenInput = document.getElementById('appointment_date');
+                    var displaySpan = document.getElementById('calendar-display-text');
+                    var calendarBox = document.getElementById('calendar-box');
+                    var toggleBtn = document.getElementById('calendar-toggle-btn');
+                    var monthYearTitle = document.getElementById('cal-month-year');
+                    var daysGrid = document.getElementById('cal-days-grid');
+                    var timeSlotsGrid = document.getElementById('cal-time-slots');
+                    var prevBtn = document.getElementById('cal-prev-month');
+                    var nextBtn = document.getElementById('cal-next-month');
+
+                    if (!calendarBox || !daysGrid) return;
+
+                    if (toggleBtn) {
+                      toggleBtn.addEventListener('click', function() {
+                        var isHidden = calendarBox.style.display === 'none';
+                        calendarBox.style.display = isHidden ? 'block' : 'none';
+                      });
+                    }
+
+                    function updateHiddenAndDisplay() {
+                      var monthStr = (currentMonth + 1 < 10 ? '0' : '') + (currentMonth + 1);
+                      var dayStr = (selectedDay < 10 ? '0' : '') + selectedDay;
+                      var formattedVal = currentYear + '-' + monthStr + '-' + dayStr + ' ' + selectedTime;
+                      if (hiddenInput) hiddenInput.value = formattedVal;
+
+                      var monthShort = monthNames[currentMonth].substring(0, 3);
+                      if (displaySpan) displaySpan.textContent = monthShort + ' ' + selectedDay + ', ' + currentYear + ' — ' + selectedTimeLabel;
+                    }
+
+                    function renderCalendar() {
+                      if (monthYearTitle) monthYearTitle.textContent = monthNames[currentMonth] + ' ' + currentYear;
+                      if (daysGrid) {
+                        daysGrid.innerHTML = '';
+                        var firstDay = new Date(currentYear, currentMonth, 1).getDay();
+                        var daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+                        for (var i = 0; i < firstDay; i++) {
+                          var emptyCell = document.createElement('div');
+                          daysGrid.appendChild(emptyCell);
+                        }
+
+                        for (var d = 1; d <= daysInMonth; d++) {
+                          (function(dayNum) {
+                            var dayBtn = document.createElement('button');
+                            dayBtn.type = 'button';
+                            dayBtn.textContent = dayNum;
+                            var isSelected = (dayNum === selectedDay);
+                            dayBtn.style.background = isSelected ? 'var(--primary)' : 'rgba(255,255,255,0.04)';
+                            dayBtn.style.color = isSelected ? '#000000' : 'var(--text-main)';
+                            dayBtn.style.fontWeight = isSelected ? '700' : '500';
+                            dayBtn.style.border = '1px solid var(--card-border)';
+                            dayBtn.style.borderRadius = '0.3rem';
+                            dayBtn.style.padding = '0.4rem 0';
+                            dayBtn.style.fontSize = '0.85rem';
+                            dayBtn.style.cursor = 'pointer';
+
+                            dayBtn.addEventListener('click', function() {
+                              selectedDay = dayNum;
+                              renderCalendar();
+                              updateHiddenAndDisplay();
+                            });
+
+                            daysGrid.appendChild(dayBtn);
+                          })(d);
+                        }
+                      }
+
+                      if (timeSlotsGrid) {
+                        timeSlotsGrid.innerHTML = '';
+                        timeSlots.forEach(function(slot) {
+                          var slotBtn = document.createElement('button');
+                          slotBtn.type = 'button';
+                          slotBtn.textContent = slot.label;
+                          var isSelected = (selectedTime === slot.value);
+                          slotBtn.style.background = isSelected ? 'var(--primary)' : 'rgba(0,0,0,0.4)';
+                          slotBtn.style.color = isSelected ? '#000000' : 'var(--text-main)';
+                          slotBtn.style.fontWeight = isSelected ? '700' : '500';
+                          slotBtn.style.border = '1px solid var(--card-border)';
+                          slotBtn.style.borderRadius = '0.3rem';
+                          slotBtn.style.padding = '0.35rem 0.2rem';
+                          slotBtn.style.fontSize = '0.75rem';
+                          slotBtn.style.cursor = 'pointer';
+
+                          slotBtn.addEventListener('click', function() {
+                            selectedTime = slot.value;
+                            selectedTimeLabel = slot.label;
+                            renderCalendar();
+                            updateHiddenAndDisplay();
+                          });
+
+                          timeSlotsGrid.appendChild(slotBtn);
+                        });
+                      }
+                    }
+
+                    if (prevBtn) {
+                      prevBtn.addEventListener('click', function() {
+                        currentMonth--;
+                        if (currentMonth < 0) {
+                          currentMonth = 11;
+                          currentYear--;
+                        }
+                        renderCalendar();
+                      });
+                    }
+
+                    if (nextBtn) {
+                      nextBtn.addEventListener('click', function() {
+                        currentMonth++;
+                        if (currentMonth > 11) {
+                          currentMonth = 0;
+                          currentYear++;
+                        }
+                        renderCalendar();
+                      });
+                    }
+
+                    renderCalendar();
+                    updateHiddenAndDisplay();
+                  })();
+                </script>
+              `}
             </div>
 
             <div>

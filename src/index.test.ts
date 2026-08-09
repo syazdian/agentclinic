@@ -38,9 +38,9 @@ describe('AgentClinic MVP Endpoints Integration Tests', () => {
     expect(res.status).toBe(200)
     const html = await res.text()
     expect(html).toContain('GPT-4o (Alpha)')
-    expect(html).toContain('Book Therapy Session')
-    expect(html).toContain('<select id="appointment_date"')
-    expect(html).toContain('Select Date &amp; Time...')
+    expect(html).toContain('id="appointment_date"')
+    expect(html).toContain('id="calendar-box"')
+    expect(html).toContain('Select Time Slot')
   })
 
   it('should handle POST /agents/1/book appointment form submission', async () => {
