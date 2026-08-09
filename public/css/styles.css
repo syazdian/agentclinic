@@ -1,14 +1,14 @@
 :root {
-  --bg-color: #0b0f19;
-  --bg-secondary: #111827;
-  --card-bg: rgba(17, 24, 39, 0.75);
-  --card-border: rgba(255, 255, 255, 0.1);
+  --bg-color: #08080a;
+  --bg-secondary: #111114;
+  --card-bg: rgba(18, 18, 22, 0.85);
+  --card-border: rgba(249, 115, 22, 0.18);
   --text-main: #f9fafb;
   --text-muted: #9ca3af;
-  --primary: #38bdf8;
-  --primary-hover: #0284c7;
-  --primary-glow: rgba(56, 189, 248, 0.2);
-  --accent: #818cf8;
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --primary-glow: rgba(249, 115, 22, 0.25);
+  --accent: #ff9100;
   --success: #34d399;
   --border-radius: 0.75rem;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
@@ -37,7 +37,7 @@ a {
 }
 
 a:hover {
-  color: #7dd3fc;
+  color: #fdba74;
 }
 
 /* Header & Navigation Styles */
@@ -120,7 +120,7 @@ a:hover {
 .nav-link.active {
   color: var(--primary);
   background: var(--primary-glow);
-  border-color: rgba(56, 189, 248, 0.3);
+  border-color: rgba(249, 115, 22, 0.35);
   font-weight: 600;
 }
 
@@ -200,7 +200,7 @@ a:hover {
   padding: 0.3rem 0.8rem;
   background: var(--primary-glow);
   color: var(--primary);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(249, 115, 22, 0.35);
   border-radius: 9999px;
   font-size: 0.85rem;
   font-weight: 600;

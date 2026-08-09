@@ -1,7 +1,7 @@
 import type { FC } from 'hono/jsx'
 import { Layout } from '../components/Layout.js'
 
-type HomeProps = {
+export type HomeProps = {
   currentPath?: string
 }
 

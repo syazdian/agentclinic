@@ -1,7 +1,7 @@
 import type { FC } from 'hono/jsx'
 import { html } from 'hono/html'
 
-type HeaderProps = {
+export type HeaderProps = {
   currentPath?: string
 }
 
